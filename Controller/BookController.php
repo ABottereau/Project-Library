@@ -1,5 +1,7 @@
 <?php
 require_once 'Model/Book.php';
+require_once 'repository/BookRepository.php';
+require_once 'services/BookServices.php';
 
 class BookController
 {
@@ -11,11 +13,10 @@ class BookController
     }
 
     public function list() {
-        $query = "SELECT b.id, b.title, CONCAT(a.first_name, ' ', a.last_name) AS author, b.publish_date FROM book b LEFT JOIN author a ON b.author_id = a.id";
-        $statement = $this->pdo->query($query);
-        $books = $statement->fetchAll(PDO::FETCH_FUNC, function($id, $title, $author, $publishedDate) {
-            return new Book($id, $title, $author, $publishedDate);
-        });
+        $bookServices = new BookServices($this->pdo);
+        $bookServices->validateAddBook();
+        $bookRepository = new BookRepository($this->pdo);
+        $bookRepository->bookList();
         include('./View/bookList.html.php');
         foreach($books as $book) {
             echo '<tr>';
@@ -34,9 +35,11 @@ class BookController
 
     public function add() {
         include('./View/bookAdd.html.php');
+            //function vérifier que les required champs sont bien remplis
     }
 
 
-
+//créer des classes qui regroupent les functions basique (des services) BookRepository.php = actions SQL
+//BookServices.php  avec par exemple Validate(vérifier que les info require sont bien  présente)
 
 }

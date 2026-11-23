@@ -1,7 +1,7 @@
     <main>
         <form class="add-book-form" method="post">
             <label for="title-book-input" class="label-text">Titre</label>
-            <input id="title-book-input" class="form-book-title-input" type="text" />
+            <input id="title-book-input" class="form-book-title-input" type="text" name="book-title"/>
             <label for="select-author-input" class="label-text">Auteur</label>
             <div class="form-book-author-select">
                 <select id="select-author-input" class="select-author" name="author">
@@ -10,7 +10,7 @@
                     <option value="2">ZOGARTH</option>
                     <option value="3">Matt DINNIMAN</option>
                 </select>
-                <a class="button-new-author" href="add-author.html">Nouvel Auteur</a>
+                <a class="button-new-author" href="/author/add">Nouvel Auteur</a>
             </div>
             <div class="bottom-form">
                 <div class="add-image-form">
@@ -26,7 +26,7 @@
                     <div class="bottom-right-top-form">
                         <div class="form-date">
                             <label for="date-input" class="label-text">Date de parution</label>
-                            <input id="date-input" class="input-form-book" type="date" />
+                            <input id="date-input" class="input-form-book" type="date" name="publish-date"/>
                         </div>
                         <div class="form-book-state-select">
                             <label for="state-select-book-form-input" class="label-text">Etat</label>

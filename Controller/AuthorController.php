@@ -30,5 +30,9 @@ class AuthorController
             
         }
     }
+
+    public function add() {
+        include('./View/authorAdd.html.php');
+    }
 }
 
