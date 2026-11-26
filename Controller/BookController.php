@@ -5,18 +5,18 @@ require_once 'services/BookServices.php';
 
 class BookController
 {
-    private $pdo;
+    private $bookRepository;
+    private $bookServices;
 
     public function __construct($pdo)
     {
-        $this->pdo = $pdo;
+        $this->bookRepository = new BookRepository($pdo);
+        $this->bookServices = new BookServices($pdo);
     }
 
     public function list() {
-        $bookServices = new BookServices($this->pdo);
-        $bookServices->validateAddBook();
-        $bookRepository = new BookRepository($this->pdo);
-        $bookRepository->bookList();
+        $this->bookServices->validateAddBook();
+        $this->bookRepository->bookList();
         include('./View/bookList.html.php');
         foreach($books as $book) {
             echo '<tr>';
