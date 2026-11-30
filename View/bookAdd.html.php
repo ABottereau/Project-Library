@@ -34,9 +34,9 @@
                             <label for="state-select-book-form-input" class="label-text">Etat</label>
                             <select id="state-select-book-form-input" class="input-form-book" name="state">
                                 <option value="">--Choisir un etat--</option>
-                                <option value="1">Lu</option>
-                                <option value="2">En cours</option>
-                                <option value="3">Non lu</option>
+                                <option value="Lu">Lu</option>
+                                <option value="En cours">En cours</option>
+                                <option value="Non lu">Non lu</option>
                             </select>
                         </div>
                     </div>

@@ -26,7 +26,7 @@ class AuthorRepository
             ':val2' => $lastName
         ]);
         if ($succes) {
-            header('Location: /succes.php');
+            header('Location: ../author');
             exit;
         }
     }

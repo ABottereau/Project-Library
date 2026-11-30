@@ -9,12 +9,14 @@ class Book
     private string $addedDate;
     private string $readingStatus;
 
-    public function __construct(int $id, string $title, string $author, string $publishedDate)
+    public function __construct(int $id, string $title, string $author, string $publishedDate, string $readingStatus, string $addedDate)
     {
         $this->id = $id;
         $this->title = $title;
         $this->author = $author;
         $this->publishedDate = $publishedDate;
+        $this->readingStatus = $readingStatus;
+        $this->addedDate = $addedDate;
     }
 
     public function setId(int $id): void {
