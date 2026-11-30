@@ -1,34 +1,28 @@
 <?php
 require_once 'Model/Author.php';
-
+require_once 'repository/AuthorRepository.php';
+require_once 'services/AuthorServices.php';
 
 class AuthorController 
 {
-    private $pdo;
+    private $authorRepository;
+    private $authorServices;
 
     public function __construct($pdo)
     {
-        $this->pdo = $pdo;
+        $this->authorRepository = new AuthorRepository($pdo);
+        $this->authorServices = new AuthorServices($this->authorRepository);
     }
 
     public function list() {
-        $query = "SELECT id, first_name, last_name FROM author";
-        $statement = $this->pdo->query($query);
-        $authors = $statement->fetchAll(PDO::FETCH_FUNC, function($id, $firstName, $lastName) {
-            return new Author($id, $firstName, $lastName);
-        });
-        include('./View/AuthorList.html.php');
-        foreach($authors as $author) {
-            echo '<tr>';
-            echo '<td>' . $author->getFirstName() . '</td>';
-            echo '<td>' . $author->getLastName() . '</td>';
-            echo '<td></td>';
-            echo '<td><a href="edit-author.html"><img class="img-30px" src="../data/image/edit.png"
-                                    alt="image of a pen"></a><img class="img-30px" src="../data/image/trash.png"
-                                    alt="image of a trash"></td>';
-            echo '</tr>';
-            
+        $authors = $this->authorRepository->authorList();
+        include('./View/authorList.html.php');
+    }
+
+    public function add() {
+        include('./View/authorAdd.html.php');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $this->authorServices->validateAddAuthor() ?? '') {
+                $this->authorRepository->authorAdd();
         }
     }
 }
-

@@ -1,14 +1,32 @@
 <?php
-
 require_once 'Model/Book.php';
-echo 'Ceci est le BookController';
+require_once 'repository/BookRepository.php';
+require_once 'services/BookServices.php';
+require_once 'repository/AuthorRepository.php';
 
-$query = "SELECT b.id, b.title, CONCAT(a.first_name, ' ', a.last_name) AS author, b.publish_date FROM book b LEFT JOIN author a ON b.author_id = a.id";
-$statement = $pdo->query($query);
-$books = $statement->fetchAll(PDO::FETCH_FUNC, function($id, $title, $author, $publishedDate) {
-    return new Book($id, $title, $author, $publishedDate);
-});
+class BookController
+{
+    private $bookRepository;
+    private $bookServices;
+    private $authorRepository;
 
-echo "<pre>";
-print_r($books);
-echo "</pre>";
+    public function __construct($pdo)
+    {
+        $this->bookRepository = new BookRepository($pdo);
+        $this->bookServices = new BookServices($this->bookRepository);
+        $this->authorRepository = new AuthorRepository($pdo);
+    }
+
+    public function list() {
+        $books = $this->bookRepository->bookList();
+        include('./View/bookList.html.php');
+    }
+
+    public function add() {
+        $authors = $this->authorRepository->authorList();
+        include('./View/bookAdd.html.php');
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $this->bookServices->validateAddBook() ?? '') {
+                $this->bookRepository->bookAdd();
+        }
+    }
+}
