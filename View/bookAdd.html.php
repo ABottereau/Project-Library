@@ -6,9 +6,11 @@
             <div class="form-book-author-select">
                 <select id="select-author-input" class="select-author" name="author">
                     <option value="">--Choisir un auteur--</option>
-                    <option value="1">Christopher PAOLINI</option>
-                    <option value="2">ZOGARTH</option>
-                    <option value="3">Matt DINNIMAN</option>
+                    <?php
+                        foreach ($authors as $author) {
+                            echo '<option value="' . $author->getId() . '">' . $author->getFirstName() . ' ' . $author->getLastName() . '</option>';
+                        }
+                    ?>
                 </select>
                 <a class="button-new-author" href="/author/add">Nouvel Auteur</a>
             </div>

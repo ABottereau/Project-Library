@@ -17,4 +17,20 @@ class BookRepository
             return new Book($id, $title, $author, $publishedDate);
         });
     }
+
+    public function bookAdd() 
+    {
+        $title = trim($_POST['book-title'] ?? '');
+        $publishedDate = trim($_POST['publish-date'] ?? '');
+        $sql = "INSERT INTO book (title, publish_date) VALUES (:val1, :val2)";
+        $statement = $this->pdo->prepare($sql);
+        $succes = $statement->execute([
+            ':val1' => $title,
+            ':val2' => $publishedDate
+        ]);
+        if ($succes) {
+            header('Location: /succes.php');
+            exit;
+        }
+    }
 }

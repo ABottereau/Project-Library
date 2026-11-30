@@ -22,3 +22,15 @@
                 </tr>
             </thead>
             <tbody>
+                <?php
+                    foreach($authors as $author) {
+            echo '<tr>';
+            echo '<td>' . $author->getFirstName() . '</td>';
+            echo '<td>' . $author->getLastName() . '</td>';
+            echo '<td></td>';
+            echo '<td><a href="edit-author.html"><img class="img-30px" src="../data/image/edit.png"
+                                    alt="image of a pen"></a><img class="img-30px" src="../data/image/trash.png"
+                                    alt="image of a trash"></td>';
+            echo '</tr>';
+            
+        }

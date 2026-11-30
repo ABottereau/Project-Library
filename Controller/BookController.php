@@ -2,44 +2,31 @@
 require_once 'Model/Book.php';
 require_once 'repository/BookRepository.php';
 require_once 'services/BookServices.php';
+require_once 'repository/AuthorRepository.php';
 
 class BookController
 {
     private $bookRepository;
     private $bookServices;
+    private $authorRepository;
 
     public function __construct($pdo)
     {
         $this->bookRepository = new BookRepository($pdo);
-        $this->bookServices = new BookServices($pdo);
+        $this->bookServices = new BookServices($this->bookRepository);
+        $this->authorRepository = new AuthorRepository($pdo);
     }
 
     public function list() {
-        $this->bookServices->validateAddBook();
-        $this->bookRepository->bookList();
+        $books = $this->bookRepository->bookList();
         include('./View/bookList.html.php');
-        foreach($books as $book) {
-            echo '<tr>';
-            echo '<td><img class="book-img" src="../data/book_cover/' . $book->getId() . '.jpg" alt="image livre"></td>';
-            echo '<td>' . $book->getTitle() . '</td>';
-            echo '<td>' . $book->getAuthor() . '</td>';
-            echo '<td>' . $book->getPublishedDate() . '</td>';
-            echo '<td>' . '</td>';
-            echo '<td>' . '</td>';
-            echo '<td><a href="edit-book.html"><img class="img-30px" src="../data/image/edit.png"
-                                alt="image of a pen"></a><img class="img-30px" src="../data/image/trash.png"
-                            alt="image of a trash"></td>
-                </tr>';
-        }
     }
 
     public function add() {
+        $authors = $this->authorRepository->authorList();
         include('./View/bookAdd.html.php');
-            //function vérifier que les required champs sont bien remplis
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && $this->bookServices->validateAddBook() ?? '') {
+                $this->bookRepository->bookAdd();
+        }
     }
-
-
-//créer des classes qui regroupent les functions basique (des services) BookRepository.php = actions SQL
-//BookServices.php  avec par exemple Validate(vérifier que les info require sont bien  présente)
-
 }
