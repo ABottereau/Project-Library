@@ -25,4 +25,12 @@ class AuthorController
                 $this->authorRepository->authorAdd();
         }
     }
+
+    public function edit() {
+        echo 'Edit';
+    }
+
+    public function delete() {
+        echo 'Delete';
+    }
 }

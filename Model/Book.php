@@ -5,11 +5,11 @@ class Book
     private int $id;
     private string $title;
     private string $author;
-    private string $publishedDate;
-    private string $addedDate;
+    private DateTimeImmutable $publishedDate;
+    private DateTimeImmutable $addedDate;
     private string $readingStatus;
 
-    public function __construct(int $id, string $title, string $author, string $publishedDate, string $readingStatus, string $addedDate)
+    public function __construct(int $id, string $title, string $author, DateTimeImmutable $publishedDate, string $readingStatus, DateTimeImmutable $addedDate)
     {
         $this->id = $id;
         $this->title = $title;
@@ -43,19 +43,19 @@ class Book
         return $this->author;
     }
 
-    public function setPublishedDate(string $publishedDate): void {
+    public function setPublishedDate(DateTimeImmutable $publishedDate): void {
         $this->publishedDate = $publishedDate;
     }
 
-    public function getPublishedDate(): string {
+    public function getPublishedDate(): DateTimeImmutable {
         return $this->publishedDate;
     }
 
-    public function setAddedDate(string $addedDate): void {
+    public function setAddedDate(DateTimeImmutable $addedDate): void {
         $this->addedDate = $addedDate;
     }
 
-    public function getAddedDate(): string {
+    public function getAddedDate(): DateTimeImmutable {
         return $this->addedDate;
     }
 

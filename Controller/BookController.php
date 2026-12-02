@@ -29,4 +29,13 @@ class BookController
                 $this->bookRepository->bookAdd();
         }
     }
+
+    public function edit(string $id) {
+        $book = $this->bookRepository->bookEdit($id);
+        include('./View/bookEdit.html.php');
+    }
+
+    public function delete() {
+        echo 'Delete';
+    }
 }
