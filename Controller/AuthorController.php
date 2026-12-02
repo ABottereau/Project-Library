@@ -16,7 +16,7 @@ class AuthorController
 
     public function list() {
         $authors = $this->authorRepository->authorList();
-        include('./View/authorList.html.php');
+        include('./View/AuthorList.html.php');
     }
 
     public function add() {

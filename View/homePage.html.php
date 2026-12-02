@@ -15,22 +15,22 @@
     </div>
     <div class="carousel-inner">
       <div class="carousel-item active">
-        <img src="../data/book_cover/1.jpg" class="carousel-img d-block" alt="image-eragon">
+        <img src="/data/book_cover/1.jpg" class="carousel-img d-block" alt="image-eragon">
       </div>
       <div class="carousel-item">
-        <img src="../data/book_cover/2.jpg" class="carousel-img d-block w-100" alt="image-aine">
+        <img src="/data/book_cover/2.jpg" class="carousel-img d-block w-100" alt="image-aine">
       </div>
       <div class="carousel-item">
-        <img src="../data/book_cover/3.jpg" class="carousel-img d-block w-100" alt="image-brisingr">
+        <img src="/data/book_cover/3.jpg" class="carousel-img d-block w-100" alt="image-brisingr">
       </div>
       <div class="carousel-item">
-        <img src="../data/book_cover/4.jpg" class="carousel-img d-block w-100" alt="image-heritage">
+        <img src="/data/book_cover/4.jpg" class="carousel-img d-block w-100" alt="image-heritage">
       </div>
       <div class="carousel-item">
-        <img src="../data/book_cover/5.jpg" class="carousel-img d-block w-100" alt="image-primalt6">
+        <img src="/data/book_cover/5.jpg" class="carousel-img d-block w-100" alt="image-primalt6">
       </div>
       <div class="carousel-item">
-        <img src="../data/book_cover/6.jpg" class="carousel-img d-block w-100" alt="image-dcct6">
+        <img src="/data/book_cover/6.jpg" class="carousel-img d-block w-100" alt="image-dcct6">
       </div>
     </div>
     <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"

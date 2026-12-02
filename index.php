@@ -1,5 +1,5 @@
 <?php
-include('view/head.html.php');
+include('View/head.html.php');
 include('Controller/AuthorController.php');
 include('Controller/BookController.php');
 include('Controller/CategoryController.php');
@@ -19,9 +19,21 @@ if ($controller === 'HomeController') {
     exit();
 }
 
+$allowedActions = [
+    'AuthorController' => ['list', 'add', 'edit', 'delete'],
+    'BookController' => ['list', 'add', 'edit', 'delete'],
+];
+
 $action = $infos_uri[2] ?? 'list';
+
+if (!in_array($action, $allowedActions[$controller] ?? [], true)) {
+    die('Action not found');
+}
+
 $controllerInstance = new $controller($pdo);
 
 if (!empty($infos_uri[3])) {
     $controllerInstance->$action($infos_uri[3]);
-} else $controllerInstance->$action();
+} else {
+    $controllerInstance->$action();
+}

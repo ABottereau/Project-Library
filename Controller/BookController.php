@@ -10,8 +10,7 @@ class BookController
     private $bookServices;
     private $authorRepository;
 
-    public function __construct($pdo)
-    {
+    public function __construct($pdo) {
         $this->bookRepository = new BookRepository($pdo);
         $this->bookServices = new BookServices($this->bookRepository);
         $this->authorRepository = new AuthorRepository($pdo);
